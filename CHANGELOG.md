@@ -2,6 +2,11 @@
 
 Listed from newest to oldest.
 
+## Test build (2026-12-14, unreleased)
+
+- Init waits for the TEE daemons again; the PROCA service starts (P13, P03 removed).
+- Samsung secure storage: still a known limitation.
+
 ## Test build (2026-12-13, unreleased)
 
 Base: S10 G973FXXS9DTK9 (One UI 2.5, Android 10) running on top of the S10 G973FXXSGHWC1 (Android 12) kernel, `dtb`, and `dtbo`.

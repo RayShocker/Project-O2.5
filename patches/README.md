@@ -6,7 +6,7 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | Folder | Patch | Image | What it changes |
 | --- | --- | --- | --- |
 | [`P01_boot/`](P01_boot/) | P01 | `boot`, `vbmeta`, `dtb`, `dtbo` | the byte patches of the A12 boot image, the vbmeta fields, the A12 dtb/dtbo |
-| [`P02-P06_init/`](P02-P06_init/) | P02, P03, P05, P06 | `system`, `vendor` | the `prop.default`, `teegris_v3.rc`, `ueventd.rc` and `default.prop` lines |
+| [`P02-P06_init/`](P02-P06_init/) | P02, P05, P06 | `system`, `vendor` | the `prop.default`, `ueventd.rc` and `default.prop` lines |
 | [`P04-P12_tee/`](P04-P12_tee/) | P04, P09 – P12 | `vendor`, `system` | the TEE files from A12 and the Q files kept |
 | [`P07_wifi/`](P07_wifi/) | P07 | `vendor` | the Wi-Fi files from A12 |
 | [`P08_camera/`](P08_camera/) | P08 | `vendor` | the camera files from A12, the byte patch, the `vendor_file_contexts` lines. `libcamshm.patch`: the camera shim |
@@ -17,7 +17,7 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | --- | --- | --- |
 | P01 | `boot` | the A12 kernel, with the Android 10 version in its header and no signature block; A12 `dtb`/`dtbo`; unsigned `vbmeta` |
 | P02 | `system` | adb on at boot |
-| P03 | `system`, `vendor` | init no longer waits for the TEE daemons to report ready |
+| P03 | `system`, `vendor` | removed in P13 |
 | P04 | `vendor` | the A12 TEE client: `tzdaemon`, `libteecl`, the A12 trusted apps; the Q keymaster trusted app kept |
 | P05 | `vendor` | `/dev/tziwshmem` gets owner and mode |
 | P06 | `vendor` | USB default `mtp,adb` |
@@ -27,3 +27,4 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | P10 | `system` | face unlock and the framework TEE users: the A12 `libteecl` |
 | P11 | `vendor` | TIMA, attestation and FIVE: the Q trusted apps the A12 set does not have |
 | P12 | `vendor` | device root key: the Q SKM trusted app |
+| P13 | `system`, `vendor` | `teegris_v3.rc` back to stock |
