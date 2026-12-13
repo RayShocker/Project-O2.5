@@ -17,7 +17,7 @@ Early test build (unreleased). Tested on my own SM-G973F.
 | Wi-Fi | ✅ |
 | Audio, video, GPU | ✅ |
 | Camera (all lenses, photo, video) | ✅ |
-| Samsung secure storage | ❌ throws an error in logs; Wi-Fi works fine though |
+| Samsung secure storage | ⚠️ known limitation (errors in logs); Wi-Fi works fine |
 | Bluetooth | not tested yet |
 | SIM, calls, mobile data | not tested yet |
 
