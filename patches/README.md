@@ -1,0 +1,29 @@
+# Patches
+
+One folder per group of changes. The number is the patch number used in the [CHANGELOG](../CHANGELOG.md).
+Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come from stock S10 G973FXXSGHWC1.
+
+| Folder | Patch | Image | What it changes |
+| --- | --- | --- | --- |
+| [`P01_boot/`](P01_boot/) | P01 | `boot`, `vbmeta`, `dtb`, `dtbo` | the byte patches of the A12 boot image, the vbmeta fields, the A12 dtb/dtbo |
+| [`P02-P06_init/`](P02-P06_init/) | P02, P03, P05, P06 | `system`, `vendor` | the `prop.default`, `teegris_v3.rc`, `ueventd.rc` and `default.prop` lines |
+| [`P04-P12_tee/`](P04-P12_tee/) | P04, P09 – P12 | `vendor`, `system` | the TEE files from A12 and the Q files kept |
+| [`P07_wifi/`](P07_wifi/) | P07 | `vendor` | the Wi-Fi files from A12 |
+| [`P08_camera/`](P08_camera/) | P08 | `vendor` | the camera files from A12, the byte patch, the `vendor_file_contexts` lines. `libcamshm.patch`: the camera shim |
+
+## All patches
+
+| # | Image | What it changes |
+| --- | --- | --- |
+| P01 | `boot` | the A12 kernel, with the Android 10 version in its header and no signature block; A12 `dtb`/`dtbo`; unsigned `vbmeta` |
+| P02 | `system` | adb on at boot |
+| P03 | `system`, `vendor` | init no longer waits for the TEE daemons to report ready |
+| P04 | `vendor` | the A12 TEE client: `tzdaemon`, `libteecl`, the A12 trusted apps; the Q keymaster trusted app kept |
+| P05 | `vendor` | `/dev/tziwshmem` gets owner and mode |
+| P06 | `vendor` | USB default `mtp,adb` |
+| P07 | `vendor` | Wi-Fi: the A12 firmware files and `macloader` |
+| P08 | `vendor` | camera: the A12 firmware, camera HAL and the libraries under it, a shim for two missing functions, labels for `/dev/caminfo*` |
+| P09 | `vendor` | lock screen PIN, pattern and password: the Q gatekeeper trusted app |
+| P10 | `system` | face unlock and the framework TEE users: the A12 `libteecl` |
+| P11 | `vendor` | TIMA, attestation and FIVE: the Q trusted apps the A12 set does not have |
+| P12 | `vendor` | device root key: the Q SKM trusted app |

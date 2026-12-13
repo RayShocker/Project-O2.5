@@ -1,0 +1,25 @@
+From: RayShocker
+Subject: [PATCH] P08: libcamshm, camera shim
+
+Build: Project-O2 test 2026-12-13 (vendor.img c28e9d3c30bda614790d40d5cbb4333084d945885bbaf65bf9bad1795a67f50f)
+Output: /vendor/lib/libcamshm.so, 4900 B, sha256 fea09809b298d8d1e8e3820288c864fe068fa3b756ce01b88de82935eeb8ba25
+---
+diff --git a/shim/libcamshm.c b/shim/libcamshm.c
+new file mode 100644
+--- /dev/null
++++ b/shim/libcamshm.c
+@@ -0,0 +1,14 @@
++#include <stdint.h>
++
++extern void abort(void) __attribute__((noreturn));
++
++void sp_report_stack_pointer(void) __asm__("_ZN7android23sp_report_stack_pointerEv");
++void sp_report_stack_pointer(void)
++{
++    abort();
++}
++
++uint64_t atrace_get_enabled_tags(void)
++{
++    return 0;
++}
