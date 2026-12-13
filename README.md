@@ -1,12 +1,12 @@
-# Project-O2
+# Project-O2.5
 
-One UI 2.5 (Android 10) for the **Samsung Galaxy S10 (SM-G973F, `beyond1lte`, Exynos 9820)** on the **Android 12 bootloader** (`G973FXXSGHWC1`, bootloader revision 16).
+One UI 2.5 (Android 10) for the **Samsung Galaxy S10 (SM-G973F, `beyond1lte`, Exynos 9820)** running on the **Android 12 bootloader** (`G973FXXSGHWC1`, bootloader rev 16).
 
-The system, vendor and product are the S10's own Android 10 firmware (`G973FXXS9DTK9`). The bootloader cannot go back to Android 10, so the kernel, `dtb` and `dtbo` are the Android 12 ones, and the Android 10 vendor gets the Android 12 TEE client and camera and Wi-Fi parts it needs to run on that kernel. Every change is listed in [`patches/`](patches/).
+The system, vendor, and product images come straight from the S10's own Android 10 firmware (`G973FXXS9DTK9`). Since Samsung's anti-rollback stops you from downgrading the bootloader to Android 10, it runs on the Android 12 kernel, `dtb`, and `dtbo`, with the Android 12 TEE client, camera, and Wi-Fi blobs backported into the Android 10 vendor so everything plays nicely with that kernel. Every single patch is documented over in [`patches/`](patches/).
 
 ## Status
 
-Test build, not released. Tested on one SM-G973F.
+Early test build (unreleased). Tested on my own SM-G973F.
 
 | Feature | Status |
 | --- | --- |
@@ -17,20 +17,20 @@ Test build, not released. Tested on one SM-G973F.
 | Wi-Fi | ✅ |
 | Audio, video, GPU | ✅ |
 | Camera (all lenses, photo, video) | ✅ |
-| Samsung secure storage | ❌ error in log; Wi-Fi not affected |
-| Bluetooth | not tested |
-| SIM, calls, mobile data | not tested |
+| Samsung secure storage | ❌ throws an error in logs; Wi-Fi works fine though |
+| Bluetooth | not tested yet |
+| SIM, calls, mobile data | not tested yet |
 
 ## Requirements
 
 - SM-G973F on bootloader revision 16 (Android 12).
-- TWRP.
-- Format Data: going from Android 12 to Android 10 wipes everything on the phone.
+- TWRP installed.
+- Format Data: downgrading from Android 12 to Android 10 requires wiping everything on the phone.
 
 ## Safety
 
-Flashing can brick your phone; you do it at your own risk. Never flash the stock Android 10 `dt`, `dtbo` or signed `boot` images on a revision 16 bootloader: it refuses them (`REV. CHECK FAIL`) and recovery stops booting too, until the Android 12 `dt`/`dtbo` are written back with Odin.
+Flashing always carries the risk of bricking your device, so you're doing this at your own risk. Never flash stock Android 10 `dt`, `dtbo`, or signed `boot` images on a rev 16 bootloader. The bootloader will reject them (`REV. CHECK FAIL`), and even recovery will refuse to boot until you flash the Android 12 `dt`/`dtbo` back via Odin.
 
 ## License
 
-GNU GPLv3. See [LICENSE](LICENSE).
+GNU GPLv3. Check [LICENSE](LICENSE) for details.
