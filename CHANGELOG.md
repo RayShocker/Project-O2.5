@@ -6,6 +6,7 @@ Listed from newest to oldest.
 
 - Init waits for the TEE daemons again; the PROCA service starts (P13 undoes P03).
 - Samsung secure storage: still a known limitation.
+- SIM, calls and mobile data: tested, working.
 - Build from stock firmware: `tools/build.sh`, `tools/verify.sh`, [BUILD.md](BUILD.md).
 
 ## Test build (2026-12-13, unreleased)
