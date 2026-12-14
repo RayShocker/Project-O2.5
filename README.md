@@ -37,4 +37,4 @@ Build it yourself from the stock firmware: [BUILD.md](BUILD.md).
 
 ## License
 
-GNU GPLv3. Check [LICENSE](LICENSE) for details. The build tools in [`tools/`](tools/) are MIT.
+GNU GPLv3 or later (GPL-3.0-or-later). Check [LICENSE](LICENSE) for details.

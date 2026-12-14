@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 RayShocker
 """manifest.py scan ROOT > LIST
 manifest.py compare A_LIST B_LIST [INVENTORY]

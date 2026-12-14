@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 RayShocker
 #
 #   sudo bash tools/verify.sh STOCK.img BUILT.img INVENTORY   files changed from stock = inventory

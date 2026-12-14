@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 RayShocker
 """fedit.py FILE SHA256_BEFORE SHA256_AFTER OP [OP ...]
   rep OLD NEW        replace OLD (must occur once) with NEW

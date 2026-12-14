@@ -70,6 +70,5 @@ Stock Android 12 kernel, unchanged code: Samsung Open Source Release Center, `SM
 
 | Part | License |
 | --- | --- |
-| patches, shim, docs | GPLv3, [LICENSE](LICENSE) |
-| `tools/` | MIT, [tools/LICENSE](tools/LICENSE) |
+| patches, shim, tools, docs | GPL-3.0-or-later, [LICENSE](LICENSE) |
 | Samsung firmware files | not included, Samsung's terms |
