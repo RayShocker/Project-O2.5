@@ -31,6 +31,10 @@ Early test build (unreleased). Tested on my own SM-G973F.
 
 Flashing always carries the risk of bricking your device, so you're doing this at your own risk. Never flash stock Android 10 `dt`, `dtbo`, or signed `boot` images on a rev 16 bootloader. The bootloader will reject them (`REV. CHECK FAIL`), and even recovery will refuse to boot until you flash the Android 12 `dt`/`dtbo` back via Odin.
 
+## Build
+
+Build it yourself from the stock firmware: [BUILD.md](BUILD.md).
+
 ## License
 
-GNU GPLv3. Check [LICENSE](LICENSE) for details.
+GNU GPLv3. Check [LICENSE](LICENSE) for details. The build tools in [`tools/`](tools/) are MIT.

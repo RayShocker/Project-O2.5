@@ -4,8 +4,9 @@ Listed from newest to oldest.
 
 ## Test build (2026-12-14, unreleased)
 
-- Init waits for the TEE daemons again; the PROCA service starts (P13, P03 removed).
+- Init waits for the TEE daemons again; the PROCA service starts (P13 undoes P03).
 - Samsung secure storage: still a known limitation.
+- Build from stock firmware: `tools/build.sh`, `tools/verify.sh`, [BUILD.md](BUILD.md).
 
 ## Test build (2026-12-13, unreleased)
 
