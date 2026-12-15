@@ -126,7 +126,7 @@ if [ "$(sha "$W/shim/libcamshm.so")" = "$SHIM_SHA" ]; then echo "   OK  libcamsh
 elif [ "${ALLOW_SHIM_SHA:-0}" = 1 ]; then echo "   WARN libcamshm.so sha256 $(sha "$W/shim/libcamshm.so")"
 else die "libcamshm.so sha256 $(sha "$W/shim/libcamshm.so"), expected $SHIM_SHA (ALLOW_SHIM_SHA=1 to accept)"; fi
 
-echo "== 5/7 vendor: P04 - P12"
+echo "== 5/7 vendor: P04 - P14"
 cp "$QV" "$O/vendor.img" || die "cp vendor"
 mnt "$O/vendor.img" "$M/v" loop; rc0 "$M/v"
 mnt "$AV" "$M/av" loop,ro
@@ -176,8 +176,8 @@ put "$V/lib/libsecril-client.so" "$AVM/lib/libsecril-client.so" u:object_r:vendo
 put "$V/lib/libcamshm.so" "$W/shim/libcamshm.so" u:object_r:vendor_file:s0
 fedit "$V/etc/selinux/vendor_file_contexts" ea083572a1e90d88a0eade23b716132890e8c3d2dfabb9279ba07c2b94f0fec6 1b9bd09fd70007dc40f6f28a6539671b07706fc29ea218d67ba6568069f894e7 \
   append '/dev/caminfo\t\tu:object_r:stitch_device:s0\n/dev/caminfo_sec2lsi\t\tu:object_r:stitch_device:s0\n'
-# P09, P11, P12
-for u in 474154454b45 00535453540c 00000000dead 000046495645 000000534b4d; do
+# P09, P11, P12, P14
+for u in 474154454b45 00535453540c 00000000dead 000046495645 000000534b4d 564c544b5052; do
   f=tee/00000000-0000-0000-0000-$u
   rm -f "$V/$f" && cp -a "$QVM/$f" "$V/$f" || die "Q TA $u"
 done

@@ -1,0 +1,7 @@
+# P14: TEE (test 2026-12-15)
+
+## P14: `/vendor`: files kept from G973FXXS9DTK9
+
+```
+tee/00000000-0000-0000-0000-564c544b5052  281385  5e95bd3b230067da41521e30723170402f33901b9a674772e16a35e11a91b1da  0644 0:0 u:object_r:tee_file:s0
+```

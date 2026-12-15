@@ -11,6 +11,7 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | [`P07_wifi/`](P07_wifi/) | P07 | `vendor` | the Wi-Fi files from A12 |
 | [`P08_camera/`](P08_camera/) | P08 | `vendor` | the camera files from A12, the byte patch, the `vendor_file_contexts` lines. `libcamshm.patch`: the camera shim |
 | [`P13_init/`](P13_init/) | P13 | `system`, `vendor` | the `teegris_v3.rc` lines |
+| [`P14_tee/`](P14_tee/) | P14 | `vendor` | the Q file kept |
 
 ## All patches
 
@@ -29,3 +30,4 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | P11 | `vendor` | TIMA, attestation and FIVE: the Q trusted apps the A12 set does not have |
 | P12 | `vendor` | device root key: the Q SKM trusted app |
 | P13 | `system`, `vendor` | init waits for the TEE daemons again (`teegris_v3.rc` back to stock) |
+| P14 | `vendor` | VaultKeeper: the Q VaultKeeper trusted app |

@@ -2,6 +2,11 @@
 
 Listed from newest to oldest.
 
+## Test build (2026-12-15, unreleased)
+
+- VaultKeeper starts again (P14).
+- Bluetooth: connects, but paired devices are lost after a reboot (secure storage limitation).
+
 ## Test build (2026-12-14, unreleased)
 
 - Init waits for the TEE daemons again; the PROCA service starts (P13 undoes P03).
