@@ -12,6 +12,7 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | [`P08_camera/`](P08_camera/) | P08 | `vendor` | the camera files from A12, the byte patch, the `vendor_file_contexts` lines. `libcamshm.patch`: the camera shim |
 | [`P13_init/`](P13_init/) | P13 | `system`, `vendor` | the `teegris_v3.rc` lines |
 | [`P14_tee/`](P14_tee/) | P14 | `vendor` | the Q file kept |
+| [`P16_bluetooth/`](P16_bluetooth/) | P16 | `system` | the `libbluetooth.so` byte patch |
 
 ## All patches
 
@@ -31,3 +32,5 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | P12 | `vendor` | device root key: the Q SKM trusted app |
 | P13 | `system`, `vendor` | init waits for the TEE daemons again (`teegris_v3.rc` back to stock) |
 | P14 | `vendor` | VaultKeeper: the Q VaultKeeper trusted app |
+| P15 | `system` | not used: Bluetooth through VaultKeeper does not work on this phone; not in the build |
+| P16 | `system` | Bluetooth: paired devices are kept after a reboot; link keys are stored without secure storage, as in AOSP |

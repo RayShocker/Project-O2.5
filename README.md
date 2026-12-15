@@ -17,8 +17,8 @@ Early test build (unreleased). Tested on my own SM-G973F.
 | Wi-Fi | ✅ |
 | Audio, video, GPU | ✅ |
 | Camera (all lenses, photo, video) | ✅ |
-| Samsung secure storage | ⚠️ known limitation (errors in logs); Wi-Fi works fine |
-| Bluetooth | ⚠️ connects, but paired devices are lost after a reboot (secure storage); pair again after each reboot |
+| Samsung secure storage | ⚠️ known limitation (errors in logs); Wi-Fi and Bluetooth work fine |
+| Bluetooth | ✅ paired devices kept after a reboot (P16) |
 | SIM, calls, mobile data | ✅ |
 
 ## Requirements

@@ -58,7 +58,7 @@ sudo bash tools/verify.sh ~/o25/q/vendor.raw.img ~/o25/out/vendor.img inventory/
 | `vbmeta.img` | P01 | `ab385dc4b79067728a2895f94bd5fdd4564d319ea7245fa0af5599378c8e65fa` |
 | `dt.img` | P01 (A12 stock) | `dc2c1b5f4b95cbb901310c6028b1111ef6f0e6b8d494528f0df269821bb07d40` |
 | `dtbo.img` | P01 (A12 stock) | `72995e30668097dc6874a22f0c59a5c1d9541ee2781a12bffb61eeacccf794e7` |
-| `system.img` | P02, P10 | per file: `inventory/system.txt` |
+| `system.img` | P02, P10, P16 | per file: `inventory/system.txt` |
 | `vendor.img` | P04 – P12, P14 | per file: `inventory/vendor.txt` |
 | `product` | none | stock `G973FXXS9DTK9` CSC |
 

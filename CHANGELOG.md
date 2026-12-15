@@ -5,7 +5,8 @@ Listed from newest to oldest.
 ## Test build (2026-12-15, unreleased)
 
 - VaultKeeper starts again (P14).
-- Bluetooth: connects, but paired devices are lost after a reboot (secure storage limitation).
+- P15 (Bluetooth through VaultKeeper): no effect on this phone, not in the build.
+- Bluetooth: paired devices are kept after a reboot (P16).
 
 ## Test build (2026-12-14, unreleased)
 

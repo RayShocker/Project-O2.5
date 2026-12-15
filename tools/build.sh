@@ -99,7 +99,7 @@ python3 -I "$T/make_min_vbmeta.py" "$QB" "$O/vbmeta.img" v2 > /dev/null || die "
 cp "$AD" "$O/dt.img" && cp "$AO" "$O/dtbo.img" || die "dt, dtbo"
 echo "   OK  boot.img vbmeta.img dt.img dtbo.img"
 
-echo "== 3/7 system: P02, P10"
+echo "== 3/7 system: P02, P10, P16"
 cp "$QS" "$O/system.img" || die "cp system"
 mnt "$O/system.img" "$M/s" loop; rc0 "$M/s"
 mnt "$AS" "$M/as" loop,ro
@@ -109,6 +109,21 @@ fedit "$S/system/etc/prop.default" 801c2556bdd6892b6adb8842edac44632918f7e16927e
   rep 'ro.adb.secure=1\n' 'ro.adb.secure=0\n' rep 'persist.sys.usb.config=none\n' 'persist.sys.usb.config=adb\n\n'
 # P10
 for p in system/lib/libteecl.so system/lib64/libteecl.so; do put "$S/$p" "$M/as/$p" u:object_r:system_lib_file:s0; done
+# P16
+python3 -I - "$S/system/lib64/libbluetooth.so" <<'EOF' || die "P16 libbluetooth.so"
+import hashlib, sys
+d = bytearray(open(sys.argv[1], "rb").read())
+if hashlib.sha256(d).hexdigest() != "5cd18b8047ebaf6eb89bfe472ea97e89ebb819356f2d841f74f627a6e850f532":
+    sys.exit("source sha256 differs")
+if d[0x2b40d8:0x2b40dc] != bytes.fromhex("f5030032"):
+    sys.exit("bytes at 0x2b40d8 differ")
+d[0x2b40d8:0x2b40dc] = bytes.fromhex("f5031f2a")
+if hashlib.sha256(d).hexdigest() != "65fb79b89577b8f02d2e2ee0b13ec815c61859b082353f34eb31e646f579f4d0":
+    sys.exit("result sha256 differs")
+with open(sys.argv[1], "r+b") as f:
+    f.seek(0x2b40d8)
+    f.write(d[0x2b40d8:0x2b40dc])
+EOF
 # shim link libraries
 cp "$S/system/lib/bootstrap/libc.so" "$W/shim/sysroot32/libc.so" && cp "$S/system/lib/vndk-sp-29/libcutils.so" "$W/shim/sysroot32/libcutils.so" || die "sysroot"
 check_inv "$S" "$R/inventory/system.txt"
