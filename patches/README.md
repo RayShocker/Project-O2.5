@@ -12,6 +12,7 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | [`P08_camera/`](P08_camera/) | P08 | `vendor` | the camera files from A12, the byte patch, the `vendor_file_contexts` lines. `libcamshm.patch`: the camera shim |
 | [`P13_init/`](P13_init/) | P13 | `system`, `vendor` | the `teegris_v3.rc` lines |
 | [`P14_tee/`](P14_tee/) | P14 | `vendor` | the Q file kept |
+| [`P15_bluetooth/`](P15_bluetooth/) | P15 | `system` | not relevant, not in the build |
 | [`P16_bluetooth/`](P16_bluetooth/) | P16 | `system` | the `libbluetooth.so` byte patch |
 
 ## All patches
