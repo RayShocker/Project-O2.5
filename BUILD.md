@@ -40,7 +40,7 @@ ce25c18284f6bb5cd0db00877ce9a456b7292da5b885afa2076b42724b14613e  q/vendor.raw.i
 Compiler: Android clang `clang-r547379` (AOSP prebuilts).
 
 ```
-git clone -b o2.5 https://github.com/RayShocker/kernel_samsung_exynos9820_ryune.git ~/o25/kernel
+git clone -b o2.5 https://github.com/RayShocker/kernel_samsung_exynos9820.git ~/o25/kernel
 cd ~/o25/kernel
 git checkout 1de6e3255087a58e76ea58fcaf08eca1e0717c6a
 export PATH=/path/to/clang-r547379/bin:$PATH
@@ -80,7 +80,7 @@ sudo bash tools/verify.sh ~/o25/q/vendor.raw.img ~/o25/out/vendor.img inventory/
 
 ## Kernel source
 
-RayCore: https://github.com/RayShocker/kernel_samsung_exynos9820_ryune, branch `o2.5`, commit `1de6e3255087a58e76ea58fcaf08eca1e0717c6a`.
+RayCore: https://github.com/RayShocker/kernel_samsung_exynos9820, branch `o2.5`, commit `1de6e3255087a58e76ea58fcaf08eca1e0717c6a`.
 
 ## Licenses
 

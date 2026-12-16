@@ -3,7 +3,7 @@
 ## kernel source
 
 ```
-repository  https://github.com/RayShocker/kernel_samsung_exynos9820_ryune
+repository  https://github.com/RayShocker/kernel_samsung_exynos9820
 branch      o2.5
 commit      1de6e3255087a58e76ea58fcaf08eca1e0717c6a
 base        5ba80a2b7ac1f5f77c7d5172828305e9c78e7d33 (branch ryunerom-oneui5.1)
