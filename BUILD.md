@@ -42,6 +42,7 @@ Compiler: Android clang `clang-r547379` (AOSP prebuilts).
 ```
 git clone -b o2.5 https://github.com/RayShocker/kernel_samsung_exynos9820_ryune.git ~/o25/kernel
 cd ~/o25/kernel
+git checkout 1de6e3255087a58e76ea58fcaf08eca1e0717c6a
 export PATH=/path/to/clang-r547379/bin:$PATH
 mkdir -p ~/o25/kout
 cp yurom/configs/SM-G973F_O25.config ~/o25/kout/base.config
@@ -79,7 +80,7 @@ sudo bash tools/verify.sh ~/o25/q/vendor.raw.img ~/o25/out/vendor.img inventory/
 
 ## Kernel source
 
-RayCore: https://github.com/RayShocker/kernel_samsung_exynos9820_ryune, branch `o2.5`.
+RayCore: https://github.com/RayShocker/kernel_samsung_exynos9820_ryune, branch `o2.5`, commit `1de6e3255087a58e76ea58fcaf08eca1e0717c6a`.
 
 ## Licenses
 

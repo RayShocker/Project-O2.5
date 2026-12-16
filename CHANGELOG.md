@@ -5,6 +5,7 @@ Listed from newest to oldest.
 ## Test build (2026-12-16, unreleased)
 
 - Kernel: RayCore with KernelSU-Next and SUSFS, branch `o2.5` (P18).
+- Kernel: all CPU cores come back after sleep (P18).
 - `/data` is no longer encrypted (P17). Format Data when coming from an earlier build.
 - Tested: Wi-Fi, Bluetooth, camera, vibration, GPU, KernelSU-Next.
 

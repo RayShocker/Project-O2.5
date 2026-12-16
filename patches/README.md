@@ -15,7 +15,7 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | [`P15_bluetooth/`](P15_bluetooth/) | P15 | `system` | not relevant, not in the build |
 | [`P16_bluetooth/`](P16_bluetooth/) | P16 | `system` | the `libbluetooth.so` byte patch |
 | [`P17_vendor/`](P17_vendor/) | P17 | `vendor` | the `fstab.exynos9820` lines |
-| [`P18_boot/`](P18_boot/) | P18 | `boot` | the kernel source, config lines, `cmdline.patch` |
+| [`P18_boot/`](P18_boot/) | P18 | `boot` | the kernel commits, the `boot.img` offsets |
 
 ## All patches
 
