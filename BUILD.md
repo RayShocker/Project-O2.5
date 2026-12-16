@@ -35,12 +35,27 @@ ce25c18284f6bb5cd0db00877ce9a456b7292da5b885afa2076b42724b14613e  q/vendor.raw.i
 84cecf16ba26a571b5d1321820e08573973aa18241eb46e121239253b9007ef0  a12/vendor.raw.img
 ```
 
+## Kernel
+
+Compiler: Android clang `clang-r547379` (AOSP prebuilts).
+
+```
+git clone -b o2.5 https://github.com/RayShocker/kernel_samsung_exynos9820_ryune.git ~/o25/kernel
+cd ~/o25/kernel
+export PATH=/path/to/clang-r547379/bin:$PATH
+mkdir -p ~/o25/kout
+cp yurom/configs/SM-G973F_O25.config ~/o25/kout/base.config
+ARCH=arm64 ./scripts/kconfig/merge_config.sh -m -O ~/o25/kout ~/o25/kout/base.config arch/arm64/configs/ksu.config
+make ARCH=arm64 O=~/o25/kout LLVM=1 LLVM_IAS=1 olddefconfig
+make ARCH=arm64 O=~/o25/kout LLVM=1 LLVM_IAS=1 -j$(nproc)
+```
+
 ## Build
 
 ```
 git clone https://github.com/RayShocker/Project-O2.5.git
 cd Project-O2.5
-sudo bash tools/build.sh ~/o25/q ~/o25/a12 ~/o25/out
+sudo bash tools/build.sh ~/o25/q ~/o25/a12 ~/o25/kout/arch/arm64/boot/Image ~/o25/out
 ```
 
 ## Verify
@@ -54,21 +69,22 @@ sudo bash tools/verify.sh ~/o25/q/vendor.raw.img ~/o25/out/vendor.img inventory/
 
 | File | Patches | sha256 |
 | --- | --- | --- |
-| `boot.img` | P01 | `4d27b63ee1c2d4d3e61e81f8b4f2ec459a5460752b8cea657a44fb1cc2b51736` |
+| `boot.img` | P01, P18 | depends on the kernel build ([P18](patches/P18_boot/)) |
 | `vbmeta.img` | P01 | `ab385dc4b79067728a2895f94bd5fdd4564d319ea7245fa0af5599378c8e65fa` |
 | `dt.img` | P01 (A12 stock) | `dc2c1b5f4b95cbb901310c6028b1111ef6f0e6b8d494528f0df269821bb07d40` |
 | `dtbo.img` | P01 (A12 stock) | `72995e30668097dc6874a22f0c59a5c1d9541ee2781a12bffb61eeacccf794e7` |
 | `system.img` | P02, P10, P16 | per file: `inventory/system.txt` |
-| `vendor.img` | P04 – P12, P14 | per file: `inventory/vendor.txt` |
+| `vendor.img` | P04 – P12, P14, P17 | per file: `inventory/vendor.txt` |
 | `product` | none | stock `G973FXXS9DTK9` CSC |
 
 ## Kernel source
 
-Stock Android 12 kernel, unchanged code: Samsung Open Source Release Center, `SM-G973F`, `G973FXXSGHWC1`.
+RayCore: https://github.com/RayShocker/kernel_samsung_exynos9820_ryune, branch `o2.5`.
 
 ## Licenses
 
 | Part | License |
 | --- | --- |
 | patches, shim, tools, docs | GPL-3.0-or-later, [LICENSE](LICENSE) |
+| kernel (RayCore, KernelSU-Next, SUSFS) | see the kernel repository |
 | Samsung firmware files, and the Samsung lines and bytes quoted in the patches | not included or quoted only, Samsung's terms |

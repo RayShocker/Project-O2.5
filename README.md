@@ -2,7 +2,7 @@
 
 One UI 2.5 (Android 10) for the **Samsung Galaxy S10 (SM-G973F, `beyond1lte`, Exynos 9820)** running on the **Android 12 bootloader** (`G973FXXSGHWC1`, bootloader rev 16).
 
-The system, vendor, and product images come straight from the S10's own Android 10 firmware (`G973FXXS9DTK9`). Since Samsung's anti-rollback stops you from downgrading the bootloader to Android 10, it runs on the Android 12 kernel, `dtb`, and `dtbo`, with the Android 12 TEE client, camera, and Wi-Fi blobs backported into the Android 10 vendor so everything plays nicely with that kernel. Every single patch is documented over in [`patches/`](patches/).
+The system, vendor, and product images come straight from the S10's own Android 10 firmware (`G973FXXS9DTK9`). Since Samsung's anti-rollback stops you from downgrading the bootloader to Android 10, it runs on the RayCore kernel (KernelSU-Next, SUSFS) with the Android 12 `dtb` and `dtbo`, with the Android 12 TEE client, camera, and Wi-Fi blobs backported into the Android 10 vendor so everything plays nicely with that kernel. Every single patch is documented over in [`patches/`](patches/).
 
 ## Status
 
@@ -10,7 +10,9 @@ Early test build (unreleased). Tested on my own SM-G973F.
 
 | Feature | Status |
 | --- | --- |
-| Boot, encryption (FBE) | ✅ |
+| Boot | ✅ |
+| Data encryption | off (P17) |
+| KernelSU-Next | ✅ |
 | Lock screen PIN | ✅ |
 | Fingerprint | ✅ |
 | Face unlock | ✅ |

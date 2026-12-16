@@ -3,6 +3,7 @@
 bin/hw/macloader                                   19712  829545210b094ce85f7025af31b8f58513f3f8644d91394d2010b3074ae8f758  0755 0:2000 u:object_r:macloader_exec:s0
 bin/tzdaemon                                       55056  3ca01e58a6d640d85d5962c8d80c7187d0b1b96c9c7f95331f5aa71bba1b284d  0755 0:2000 u:object_r:tzdaemon_exec:s0
 default.prop                                         674  300427c2991bb9b2e106c08b7e043cff36962261568c2f14ca835177400a9513  0600 0:0 u:object_r:vendor_file:s0
+etc/fstab.exynos9820                                2265  07e838f7f50554ef6423611b704128681874e17b932798c6c16307836e18f9c3  0644 0:0 u:object_r:vendor_configs_file:s0
 etc/selinux/vendor_file_contexts                   92066  1b9bd09fd70007dc40f6f28a6539671b07706fc29ea218d67ba6568069f894e7  0644 0:0 u:object_r:vendor_configs_file:s0
 firmware/bcmdhd_clm.blob                           29464  5e5520cc655991923b7c88c85c2c027d22b0462dc6a3bfd8fd191cbefae33300  0644 0:0 u:object_r:vendor_firmware_file:s0
 firmware/bcmdhd_mfg.bin_b1                       1124726  4b858dffe2b7c8b7cbc12fac861ebbc224e2ce59f8045ebd3e331088d9625962  0644 0:0 u:object_r:vendor_firmware_file:s0

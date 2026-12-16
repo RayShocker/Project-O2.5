@@ -3,17 +3,18 @@
 # Copyright (c) 2026 RayShocker
 #
 # Project O2.5 build.
-#   sudo bash tools/build.sh Q_DIR A12_DIR OUT_DIR
+#   sudo bash tools/build.sh Q_DIR A12_DIR IMAGE OUT_DIR
 # Q_DIR    G973FXXS9DTK9:  system.raw.img  vendor.raw.img  vbmeta.img[.lz4]
 # A12_DIR  G973FXXSGHWC1:  system.raw.img  vendor.raw.img  boot.img[.lz4]  dt.img[.lz4]  dtbo.img[.lz4]
+# IMAGE    RayCore kernel, branch o2.5: arch/arm64/boot/Image
 # OUT_DIR  new folder:     boot.img dt.img dtbo.img vbmeta.img system.img vendor.img
 # CC=...             cross compiler for the shim (default arm-linux-gnueabi-gcc)
 # ALLOW_SHIM_SHA=1   accept a libcamshm.so with another sha256 (other gcc version)
 set -u -o pipefail
 T=$(cd "$(dirname "$0")" && pwd)
 R=$(dirname "$T")
-if [ $# != 3 ]; then sed -n '5,11p' "$0"; exit 1; fi
-Q=$(realpath "$1"); A=$(realpath "$2"); O=$(realpath -m "$3")
+if [ $# != 4 ]; then sed -n '5,12p' "$0"; exit 1; fi
+Q=$(realpath "$1"); A=$(realpath "$2"); K=$(realpath "$3"); O=$(realpath -m "$4")
 M=$O/mnt; W=$O/work
 CC=${CC:-arm-linux-gnueabi-gcc}
 
@@ -81,9 +82,11 @@ pick AV "$A" "$A_VENDOR" vendor.raw.img vendor.img
 pick AB "$A" "$A_BOOT" boot.img boot.img.lz4
 pick AD "$A" "$A_DT" dt.img dt.img.lz4
 pick AO "$A" "$A_DTBO" dtbo.img dtbo.img.lz4
+[ -f "$K" ] || die "no kernel Image: $K"
+echo "   OK  $K"
 
-echo "== 2/7 boot (P01), vbmeta (P01), dt, dtbo"
-python3 -I - "$AB" "$O/boot.img" "$OUT_BOOT" <<'EOF' || die "boot"
+echo "== 2/7 boot (P01, P18), vbmeta (P01), dt, dtbo"
+python3 -I - "$AB" "$W/boot_p01.img" "$OUT_BOOT" <<'EOF' || die "boot"
 import hashlib, sys
 d = bytearray(open(sys.argv[1], "rb").read())
 if (d[44], d[47]) != (0x73, 0x18):
@@ -93,6 +96,27 @@ d[45053952:] = bytes(len(d) - 45053952)
 if hashlib.sha256(d).hexdigest() != sys.argv[3]:
     sys.exit("result sha256 differs")
 open(sys.argv[2], "wb").write(d)
+EOF
+# P18
+python3 -I - "$W/boot_p01.img" "$K" "$O/boot.img" <<'EOF' || die "P18 boot"
+import hashlib, struct, sys
+d = open(sys.argv[1], "rb").read()
+k = open(sys.argv[2], "rb").read()
+if d[:8] != b"ANDROID!" or struct.unpack_from("<III", d, 16) != (0, 0, 0) or struct.unpack_from("<II", d, 36) != (2048, 1):
+    sys.exit("P01 boot.img header differs")
+if len(k) < 64 or k[56:60] != b"ARM\x64":
+    sys.exit("not an arm64 Image")
+h = hashlib.sha1()
+for part in (k, b"", b"", b""):
+    h.update(part)
+    h.update(struct.pack("<I", len(part)))
+hdr = bytearray(d[:2048])
+struct.pack_into("<I", hdr, 8, len(k))
+hdr[576:608] = h.digest() + bytes(12)
+out = bytes(hdr) + k + bytes(-len(k) % 2048)
+if len(out) > len(d):
+    sys.exit("kernel too large")
+open(sys.argv[3], "wb").write(out.ljust(len(d), b"\0"))
 EOF
 python3 -I "$T/make_min_vbmeta.py" "$QB" "$O/vbmeta.img" v2 > /dev/null || die "vbmeta"
 [ "$(sha "$O/vbmeta.img")" = "$OUT_VBMETA" ] || die "vbmeta sha256 differs"
@@ -141,7 +165,7 @@ if [ "$(sha "$W/shim/libcamshm.so")" = "$SHIM_SHA" ]; then echo "   OK  libcamsh
 elif [ "${ALLOW_SHIM_SHA:-0}" = 1 ]; then echo "   WARN libcamshm.so sha256 $(sha "$W/shim/libcamshm.so")"
 else die "libcamshm.so sha256 $(sha "$W/shim/libcamshm.so"), expected $SHIM_SHA (ALLOW_SHIM_SHA=1 to accept)"; fi
 
-echo "== 5/7 vendor: P04 - P14"
+echo "== 5/7 vendor: P04 - P17"
 cp "$QV" "$O/vendor.img" || die "cp vendor"
 mnt "$O/vendor.img" "$M/v" loop; rc0 "$M/v"
 mnt "$AV" "$M/av" loop,ro
@@ -196,6 +220,18 @@ for u in 474154454b45 00535453540c 00000000dead 000046495645 000000534b4d 564c54
   f=tee/00000000-0000-0000-0000-$u
   rm -f "$V/$f" && cp -a "$QVM/$f" "$V/$f" || die "Q TA $u"
 done
+# P17
+python3 -I - "$V/etc/fstab.exynos9820" <<'EOF' || die "P17 fstab"
+import hashlib, sys
+d = open(sys.argv[1], "rb").read()
+if hashlib.sha256(d).hexdigest() != "72657f347400d2d7e850b58add65f21e6de10b0fc8f115cc39a0eb7c59016d98":
+    sys.exit("source sha256 differs")
+d = b"\n".join(l.replace(b",fileencryption=ice", b"") + b" " * 19 if b",fileencryption=ice" in l else l for l in d.split(b"\n"))
+if hashlib.sha256(d).hexdigest() != "07e838f7f50554ef6423611b704128681874e17b932798c6c16307836e18f9c3":
+    sys.exit("result sha256 differs")
+with open(sys.argv[1], "r+b") as f:
+    f.write(d)
+EOF
 check_inv "$V" "$R/inventory/vendor.txt"
 umnt "$QVM"; umnt "$AVM"; umnt "$V"
 fsck "$O/vendor.img"
@@ -206,4 +242,5 @@ echo "   OK"
 
 echo "== 7/7 done"
 for f in boot dt dtbo vbmeta system vendor; do echo "   $(sha "$O/$f.img")  $f.img"; done
+echo "   boot.img sha256 depends on the kernel build"
 echo "   system.img and vendor.img sha256 differ on every build; check them with tools/verify.sh"

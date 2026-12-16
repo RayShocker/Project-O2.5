@@ -14,6 +14,8 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | [`P14_tee/`](P14_tee/) | P14 | `vendor` | the Q file kept |
 | [`P15_bluetooth/`](P15_bluetooth/) | P15 | `system` | not relevant, not in the build |
 | [`P16_bluetooth/`](P16_bluetooth/) | P16 | `system` | the `libbluetooth.so` byte patch |
+| [`P17_vendor/`](P17_vendor/) | P17 | `vendor` | the `fstab.exynos9820` lines |
+| [`P18_boot/`](P18_boot/) | P18 | `boot` | the kernel source, config lines, `cmdline.patch` |
 
 ## All patches
 
@@ -35,3 +37,5 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | P14 | `vendor` | VaultKeeper: the Q VaultKeeper trusted app |
 | P15 | `system` | not used: Bluetooth through VaultKeeper does not work on this phone; not in the build |
 | P16 | `system` | Bluetooth: paired devices are kept after a reboot; link keys are stored without secure storage, as in AOSP |
+| P17 | `vendor` | `/data`, `/keydata`, `/keyrefuge` without encryption |
+| P18 | `boot` | the RayCore kernel (KernelSU-Next, SUSFS) in the P01 boot image |
