@@ -2,6 +2,10 @@
 
 Listed from newest to oldest.
 
+## Experimental kernel (2026-12-18, unreleased)
+
+- Kernel, branch `o2.5-freqvar` (P18): the CPU is no longer pushed to higher clocks at low load. Measured: about 6-8 % less battery current while scrolling and opening apps, apps open about 9 % faster, scrolling as smooth as before.
+
 ## Test build (2026-12-18, unreleased)
 
 - Kernel: the `/proc/cmdline` flag replacement is written in Rust (P18). Same output as before, no reads or writes past the buffer.

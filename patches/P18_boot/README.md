@@ -34,3 +34,22 @@ sha256 before  4d27b63ee1c2d4d3e61e81f8b4f2ec459a5460752b8cea657a44fb1cc2b51736
 Image     53243928  684fb4d7638efd6a26695a41f2c444d8a775042b0287b986312b9adfe3ec440d
 boot.img  57671680  c0e54ba4b3f167c0967a5347114b81d172f405fea3f9b7c46417aef0f20a949e
 ```
+
+## experimental kernel
+
+```
+repository  https://github.com/RayShocker/kernel_samsung_exynos9820
+branch      o2.5-freqvar
+commit      4a584a8ba058dd2b902ba1ef3a7e8c7f679db8c9
+base        06a5ecc17393e917d411093620b5c6d7407ccac9 (branch o2.5)
+config      yurom/configs/SM-G973F_O25.config + arch/arm64/configs/ksu.config
+```
+
+```
+4a584a8ba058dd2b902ba1ef3a7e8c7f679db8c9  drivers/cpufreq/Kconfig, kernel/sched/ems/freqvar_tune.c, yurom/configs/SM-G973F_O25.config
+```
+
+```
+Image     53243928  80791a07b99c7898f78595404d543de4d58470203e7ee23e787e17c50382eaf7
+boot.img  57671680  b0e6e917b666129d0e87b40310c9654cb0e070040a246be315fff21e4e2cbd0c
+```
