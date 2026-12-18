@@ -2,6 +2,13 @@
 
 Listed from newest to oldest.
 
+## Experimental kernel (2026-12-19, unreleased)
+
+- Kernel, branch `o2.5-freqvar` (P18): no warnings left in the boot log. KernelSU-Next no longer reads SELinux IDs before the policy is loaded, and a Samsung debug file has the right permissions.
+- Kernel: idle TEE threads no longer count in the load average (it was about 11 too high).
+- Kernel: much less log spam from touch boost, CPU capacity updates and KernelSU-Next.
+- Tested: KernelSU-Next, fingerprint, face unlock.
+
 ## Experimental kernel (2026-12-18, unreleased)
 
 - Kernel, branch `o2.5-freqvar` (P18): the CPU is no longer pushed to higher clocks at low load. Measured: about 6-8 % less battery current while scrolling and opening apps, apps open about 9 % faster, scrolling as smooth as before.
