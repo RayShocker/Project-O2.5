@@ -2,6 +2,11 @@
 
 Listed from newest to oldest.
 
+## Test build (2026-12-18, unreleased)
+
+- Kernel: the `/proc/cmdline` flag replacement is written in Rust (P18). Same output as before, no reads or writes past the buffer.
+- Tested: 2 days of daily use.
+
 ## Test build (2026-12-16, unreleased)
 
 - Kernel: RayCore with KernelSU-Next and SUSFS, branch `o2.5` (P18).

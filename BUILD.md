@@ -38,12 +38,14 @@ ce25c18284f6bb5cd0db00877ce9a456b7292da5b885afa2076b42724b14613e  q/vendor.raw.i
 ## Kernel
 
 Compiler: Android clang `clang-r547379` (AOSP prebuilts).
+Rust: `rustc` 1.99.1 through `rustup`, with the `rust-src` component; `cargo` on `PATH`.
 
 ```
 git clone -b o2.5 https://github.com/RayShocker/kernel_samsung_exynos9820.git ~/o25/kernel
 cd ~/o25/kernel
-git checkout 1de6e3255087a58e76ea58fcaf08eca1e0717c6a
+git checkout cba83ec528db97ec1f9c903116b6ed41d433092d
 export PATH=/path/to/clang-r547379/bin:$PATH
+rustup component add rust-src
 mkdir -p ~/o25/kout
 cp yurom/configs/SM-G973F_O25.config ~/o25/kout/base.config
 ARCH=arm64 ./scripts/kconfig/merge_config.sh -m -O ~/o25/kout ~/o25/kout/base.config arch/arm64/configs/ksu.config
@@ -80,7 +82,7 @@ sudo bash tools/verify.sh ~/o25/q/vendor.raw.img ~/o25/out/vendor.img inventory/
 
 ## Kernel source
 
-RayCore: https://github.com/RayShocker/kernel_samsung_exynos9820, branch `o2.5`, commit `1de6e3255087a58e76ea58fcaf08eca1e0717c6a`.
+RayCore: https://github.com/RayShocker/kernel_samsung_exynos9820, branch `o2.5`, commit `cba83ec528db97ec1f9c903116b6ed41d433092d`.
 
 ## Licenses
 
