@@ -40,7 +40,7 @@ boot.img  57671680  c0e54ba4b3f167c0967a5347114b81d172f405fea3f9b7c46417aef0f20a
 ```
 repository  https://github.com/RayShocker/kernel_samsung_exynos9820
 branch      o2.5-freqvar
-commit      a7e9cefcc28fdf3f2d3f24b4bcd5691b4cc7f1d4
+commit      3afa03140c0ef3d90f1d5160834318a605b75fde
 base        06a5ecc17393e917d411093620b5c6d7407ccac9 (branch o2.5)
 config      yurom/configs/SM-G973F_O25.config + arch/arm64/configs/ksu.config
 ```
@@ -53,9 +53,16 @@ cf637f14bcc282759656d5da758eeb1fa74b56c6  drivers/misc/tzdev/tz_iwsock.c, driver
 b53a11818bd2689546742c44f33ee88505e1df0f  drivers/input/input_booster_lsi.c
 b52fdf7dd22e5f2f71cbb2b024e2dd70290ad6e6  kernel/sched/fair.c
 a7e9cefcc28fdf3f2d3f24b4bcd5691b4cc7f1d4  KernelSU-Next/kernel/hook/setuid_hook.c
+837710508cc298ee221d87466e1e6d3bcebf8412  include/linux/susfs.h
+8051acbf0c8c773e6f92efd09df50b61d173a5d5  drivers/input/input_booster.c
+569f8b95747c55c351b134331ad94fac9fc613ff  yurom/configs/SM-G973F_O25.config
+86a4099bcae22c2927ebf14a5bcb14f25f0b4e99  fs/devpts/inode.c.bak, KernelSU-Next/kernel/hook/setuid_hook.c.bak2
+0b0bcf364c23c4f07f1a6426f76b7b9f537f75a7  fs/read_write.c
+46b3a709b7dce53defd06245cbc694620a4cc8af  scripts/mod/modpost.c
+3afa03140c0ef3d90f1d5160834318a605b75fde  KernelSU-Next/kernel/runtime/ksud_integration.c, fs/read_write.c
 ```
 
 ```
-Image     53243928  56e0b08ea11e9de54491f6fe9ef3aee2e98fa12d53d9d4cd983542b019bceb28
-boot.img  57671680  5a8285cf5571239ca685bf8501e6de3805aeb29bac9f6b51d0fbdcd53e050764
+Image     53243928  31aaa3bc59e657c1eaf3fe770140ff16b8f8dc918b0318bb5f4c294da5597791
+boot.img  57671680  3bfcd8de41fdbd96e69b1483a1bd85bd6aeed01932205ee732836e7b33f9754a
 ```

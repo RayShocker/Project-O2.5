@@ -53,7 +53,7 @@ make ARCH=arm64 O=~/o25/kout LLVM=1 LLVM_IAS=1 olddefconfig
 make ARCH=arm64 O=~/o25/kout LLVM=1 LLVM_IAS=1 -j$(nproc)
 ```
 
-Experimental kernel: the same steps with `git checkout a7e9cefcc28fdf3f2d3f24b4bcd5691b4cc7f1d4` (branch `o2.5-freqvar`).
+Experimental kernel: the same steps with `git checkout 3afa03140c0ef3d90f1d5160834318a605b75fde` (branch `o2.5-freqvar`).
 
 ## Build
 

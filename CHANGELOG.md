@@ -7,6 +7,9 @@ Listed from newest to oldest.
 - Kernel, branch `o2.5-freqvar` (P18): no warnings left in the boot log. KernelSU-Next no longer reads SELinux IDs before the policy is loaded, and a Samsung debug file has the right permissions.
 - Kernel: idle TEE threads no longer count in the load average (it was about 11 too high).
 - Kernel: much less log spam from touch boost, CPU capacity updates and KernelSU-Next.
+- Kernel: the kernel log keeps the whole boot for longer (4 MiB buffer).
+- Kernel: KernelSU-Next stops its file read hook once `init.rc` has been read; before, it ran on every read.
+- Kernel: the 3 compiler warnings of the full build are fixed.
 - Tested: KernelSU-Next, fingerprint, face unlock.
 
 ## Experimental kernel (2026-12-18, unreleased)
