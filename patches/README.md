@@ -16,6 +16,9 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | [`P16_bluetooth/`](P16_bluetooth/) | P16 | `system` | the `libbluetooth.so` byte patch |
 | [`P17_vendor/`](P17_vendor/) | P17 | `vendor` | the `fstab.exynos9820` lines |
 | [`P18_boot/`](P18_boot/) | P18 | `boot` | the kernel commits, the `boot.img` offsets |
+| [`P19_knox/`](P19_knox/) | P19 | `system` | `.patch` files: `knoxsdk.jar`, `samsungkeystoreutils.jar` and `services.jar` (smali), the `build.prop` line (Inspired by [KnoxPatch](https://github.com/salvogiangri/KnoxPatch)) |
+| [`P20_art/`](P20_art/) | P20 | `system` | the jars of the ART boot image and the compile commands |
+| [`P21_sepolicy/`](P21_sepolicy/) | P21 | `vendor` | the SELinux rule for ecryptfs |
 
 ## All patches
 
@@ -39,3 +42,6 @@ Base: stock S10 G973FXXS9DTK9 (Android 10). Files taken from Android 12 come fro
 | P16 | `system` | Bluetooth: paired devices are kept after a reboot; link keys are stored without secure storage, as in AOSP |
 | P17 | `vendor` | `/data`, `/keydata`, `/keyrefuge` without encryption |
 | P18 | `boot` | the RayCore kernel (KernelSU-Next, SUSFS) in the P01 boot image |
+| P19 | `system` | Knox: Samsung Health sees no Knox API level; Secure Folder passes its key check |
+| P20 | `system` | the ART boot image compiled again for the jars of P19 |
+| P21 | `vendor` | ecryptfs (Secure Folder storage) keeps the SELinux labels of its files |

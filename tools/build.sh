@@ -165,7 +165,7 @@ if [ "$(sha "$W/shim/libcamshm.so")" = "$SHIM_SHA" ]; then echo "   OK  libcamsh
 elif [ "${ALLOW_SHIM_SHA:-0}" = 1 ]; then echo "   WARN libcamshm.so sha256 $(sha "$W/shim/libcamshm.so")"
 else die "libcamshm.so sha256 $(sha "$W/shim/libcamshm.so"), expected $SHIM_SHA (ALLOW_SHIM_SHA=1 to accept)"; fi
 
-echo "== 5/7 vendor: P04 - P17"
+echo "== 5/7 vendor: P04 - P17, P21"
 cp "$QV" "$O/vendor.img" || die "cp vendor"
 mnt "$O/vendor.img" "$M/v" loop; rc0 "$M/v"
 mnt "$AV" "$M/av" loop,ro
@@ -231,6 +231,32 @@ if hashlib.sha256(d).hexdigest() != "07e838f7f50554ef6423611b704128681874e17b932
     sys.exit("result sha256 differs")
 with open(sys.argv[1], "r+b") as f:
     f.write(d)
+EOF
+# P21
+python3 -I - "$V/etc/selinux" <<'EOF' || die "P21 sepolicy"
+import hashlib, sys
+def cil(d):
+    return d + b"\n(fsuse xattr ecryptfs (u object_r labeledfs ((s0) (s0))))\n"
+def policy(d):
+    if d[0xabaf4] != 0x12:
+        sys.exit("byte at 0xabaf4 differs")
+    rule = bytes.fromhex("0800000065637279707466730100000001000000f9000000010000000100000040000000000000000000000001000000")
+    return d[:0xabaf4] + b"\x13" + d[0xabaf5:0xabb29] + rule + d[0xabb29:]
+todo = []
+for name, edit, before, after in (
+        ("vendor_sepolicy.cil", cil, "88029fbc98b65d8f41e7e020cda1caacc45ddfa5b05c6180102bf9e685a80496", "192d251b847777700c805dfd5a3552b8d3f6ca8860d77ef5838b3ec58315d993"),
+        ("precompiled_sepolicy", policy, "39ed8de955bd025e0c230a9d4f785c74281d7ce4cfb41e4d95545fab2914dbc2", "654459df7cdce19f202fb04260056975e676e18ea63cee3c5dc752d8472c0b6a")):
+    path = sys.argv[1] + "/" + name
+    d = open(path, "rb").read()
+    if hashlib.sha256(d).hexdigest() != before:
+        sys.exit(name + ": source sha256 differs")
+    d = edit(d)
+    if hashlib.sha256(d).hexdigest() != after:
+        sys.exit(name + ": result sha256 differs")
+    todo.append((path, d))
+for path, d in todo:
+    with open(path, "r+b") as f:
+        f.write(d)
 EOF
 check_inv "$V" "$R/inventory/vendor.txt"
 umnt "$QVM"; umnt "$AVM"; umnt "$V"

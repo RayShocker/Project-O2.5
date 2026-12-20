@@ -11,7 +11,7 @@ Early test build (unreleased). Tested on my own SM-G973F.
 | Feature | Status |
 | --- | --- |
 | Boot | ✅ |
-| Data encryption | off (P17) |
+| Data encryption | off (P17); Secure Folder has its own |
 | KernelSU-Next | ✅ |
 | Lock screen PIN | ✅ |
 | Fingerprint | ✅ |
@@ -22,6 +22,8 @@ Early test build (unreleased). Tested on my own SM-G973F.
 | Samsung secure storage | ⚠️ known limitation (errors in logs); Wi-Fi and Bluetooth work fine |
 | Bluetooth | ✅ paired devices kept after a reboot (P16) |
 | SIM, calls, mobile data | ✅ |
+| Secure Folder | ✅ with the experimental kernel (P18 – P21) |
+| Encrypted SD card | not tested |
 
 ## Requirements
 

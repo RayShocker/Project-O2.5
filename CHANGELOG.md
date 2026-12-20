@@ -2,6 +2,14 @@
 
 Listed from newest to oldest.
 
+## Test build (2026-12-20, unreleased)
+
+- Secure Folder works: it can be created and opened, and its files are still there after a reboot (P18, P19, P21).
+- Knox patches for Samsung Health and Secure Folder (P19). Inspired by [KnoxPatch](https://github.com/salvogiangri/KnoxPatch).
+- The ART boot image is compiled for the patched jars, so apps run compiled again and the phone no longer stutters (P20).
+- Kernel, branch `o2.5-ecryptfs` (P18): ecryptfs with the Samsung CC mode.
+- Known issue: "Couldn't create Secure Folder" could appear after a successful creation, caused by a slow Samsung service. Not checked again since P20.
+
 ## Experimental kernel (2026-12-19, unreleased)
 
 - Kernel, branch `o2.5-freqvar` (P18): no warnings left in the boot log. KernelSU-Next no longer reads SELinux IDs before the policy is loaded, and a Samsung debug file has the right permissions.

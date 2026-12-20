@@ -1,4 +1,4 @@
-# P18: boot, RayCore kernel (test 2026-12-18)
+# P18: boot, RayCore kernel (test 2026-12-20)
 
 ## kernel source
 
@@ -39,8 +39,8 @@ boot.img  57671680  c0e54ba4b3f167c0967a5347114b81d172f405fea3f9b7c46417aef0f20a
 
 ```
 repository  https://github.com/RayShocker/kernel_samsung_exynos9820
-branch      o2.5-freqvar
-commit      3afa03140c0ef3d90f1d5160834318a605b75fde
+branch      o2.5-ecryptfs
+commit      6e88ce20c1f98a55a1347f718ffecbe4efaca8ca
 base        06a5ecc17393e917d411093620b5c6d7407ccac9 (branch o2.5)
 config      yurom/configs/SM-G973F_O25.config + arch/arm64/configs/ksu.config
 ```
@@ -60,9 +60,11 @@ a7e9cefcc28fdf3f2d3f24b4bcd5691b4cc7f1d4  KernelSU-Next/kernel/hook/setuid_hook.
 0b0bcf364c23c4f07f1a6426f76b7b9f537f75a7  fs/read_write.c
 46b3a709b7dce53defd06245cbc694620a4cc8af  scripts/mod/modpost.c
 3afa03140c0ef3d90f1d5160834318a605b75fde  KernelSU-Next/kernel/runtime/ksud_integration.c, fs/read_write.c
+e77701958c2939a5d193e1a3282119f4ca03f0a6  fs/ecryptfs/, yurom/configs/SM-G973F_O25.config
+6e88ce20c1f98a55a1347f718ffecbe4efaca8ca  fs/ecryptfs/keystore.c
 ```
 
 ```
-Image     53243928  31aaa3bc59e657c1eaf3fe770140ff16b8f8dc918b0318bb5f4c294da5597791
-boot.img  57671680  3bfcd8de41fdbd96e69b1483a1bd85bd6aeed01932205ee732836e7b33f9754a
+Image     53375000  add405242f74244b0caf5de1a2012a001457c3b684fb750983b9938035ade0cc
+boot.img  57671680  7a79a45757df943f115f9c8c21ccf8dc0bd97060e3dff2f64ae477c9c363fdb9
 ```
