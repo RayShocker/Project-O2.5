@@ -2,6 +2,14 @@
 
 Listed from newest to oldest.
 
+## rc1 (2026-12-20)
+
+- First flashable zip. It keeps the data on an update, installs clean on an empty `/data`, and stops before writing when `/data` holds another ROM. Guide: [INSTALL.md](INSTALL.md).
+- Fits the original S10 partition sizes, no repartitioning.
+- adb asks for permission again: `ro.adb.secure` is back to stock (P02). Before, a new computer was refused without a dialog.
+- Contains everything of the test build below.
+- Known issue: `/data` must be changed to ext4 before flashing; with f2fs the phone restarts over and over.
+
 ## Test build (2026-12-20, unreleased)
 
 - Secure Folder works: it can be created and opened, and its files are still there after a reboot (P18, P19, P21).

@@ -129,8 +129,8 @@ mnt "$O/system.img" "$M/s" loop; rc0 "$M/s"
 mnt "$AS" "$M/as" loop,ro
 S=$M/s
 # P02
-fedit "$S/system/etc/prop.default" 801c2556bdd6892b6adb8842edac44632918f7e16927ebe1c9260cfe79e20459 055ea9a7b820cea0f11fa87ef24873ffbadf9976bb1216e8d9832452ceec467f \
-  rep 'ro.adb.secure=1\n' 'ro.adb.secure=0\n' rep 'persist.sys.usb.config=none\n' 'persist.sys.usb.config=adb\n\n'
+fedit "$S/system/etc/prop.default" 801c2556bdd6892b6adb8842edac44632918f7e16927ebe1c9260cfe79e20459 2a2e64dd37f8bc34a15d02e021287260f0f82e19fef679fa18ef9320d630acea \
+  rep 'persist.sys.usb.config=none\n' 'persist.sys.usb.config=adb\n\n'
 # P10
 for p in system/lib/libteecl.so system/lib64/libteecl.so; do put "$S/$p" "$M/as/$p" u:object_r:system_lib_file:s0; done
 # P16

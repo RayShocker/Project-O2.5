@@ -1,6 +1,6 @@
 # system.img: files that differ from stock G973FXXS9DTK9
 # path size sha256 mode uid:gid label
-system/etc/prop.default         1524  055ea9a7b820cea0f11fa87ef24873ffbadf9976bb1216e8d9832452ceec467f  0600 0:0 u:object_r:system_file:s0
+system/etc/prop.default         1524  2a2e64dd37f8bc34a15d02e021287260f0f82e19fef679fa18ef9320d630acea  0600 0:0 u:object_r:system_file:s0
 system/lib/libteecl.so         46376  0209dd1567d32f99367eac08ca6c51d0419b0c452b47fbcacf274441e54a4cc9  0644 0:0 u:object_r:system_lib_file:s0
 system/lib64/libteecl.so       42456  d08c56f34148ea6f8b9cc4745f571bfbf2ba3d2281d0faf0b995ab650ffdce69  0644 0:0 u:object_r:system_lib_file:s0
 system/lib64/libbluetooth.so 4729576  65fb79b89577b8f02d2e2ee0b13ec815c61859b082353f34eb31e646f579f4d0  0644 0:0 u:object_r:system_lib_file:s0

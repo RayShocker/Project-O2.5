@@ -1,19 +1,10 @@
-# P02, P03, P05, P06: init and properties (test 2026-12-13)
+# P02, P03, P05, P06: init and properties (rc1 2026-12-20)
 
 ## P02: `/system/etc/prop.default`
 
 ```diff
 --- a/system/etc/prop.default
 +++ b/system/etc/prop.default
-@@ -7,7 +7,7 @@
- ro.oem_unlock_supported=1
- ro.secure=1
- security.perf_harden=1
--ro.adb.secure=1
-+ro.adb.secure=0
- ro.allow.mock.location=0
- ro.factory_mode=0
- ro.vendor.mg_factory_mode=0
 @@ -48,5 +48,6 @@
  ro.setupwizard.mode=OPTIONAL
  ro.opa.eligible_device=true

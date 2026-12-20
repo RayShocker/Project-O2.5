@@ -6,11 +6,13 @@ The system, vendor, and product images come straight from the S10's own Android 
 
 ## Status
 
-Early test build (unreleased). Tested on my own SM-G973F.
+rc1, early test release. Tested on my own SM-G973F. Install guide: [INSTALL.md](INSTALL.md).
 
 | Feature | Status |
 | --- | --- |
 | Boot | ✅ |
+| Clean install | ⚠️ `/data` must be ext4 ([INSTALL.md](INSTALL.md)) |
+| Update, data kept | ✅ |
 | Data encryption | off (P17); Secure Folder has its own |
 | KernelSU-Next | ✅ |
 | Lock screen PIN | ✅ |
@@ -29,7 +31,8 @@ Early test build (unreleased). Tested on my own SM-G973F.
 
 - SM-G973F on bootloader revision 16 (Android 12).
 - TWRP installed.
-- Format Data: downgrading from Android 12 to Android 10 requires wiping everything on the phone.
+- Format Data, then `/data` as ext4: downgrading from Android 12 to Android 10 requires wiping everything on the phone.
+- No repartitioning: the images have the original S10 partition sizes.
 
 ## Safety
 
