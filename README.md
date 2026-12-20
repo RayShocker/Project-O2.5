@@ -6,7 +6,7 @@ The system, vendor, and product images come straight from the S10's own Android 
 
 ## Status
 
-rc1, early test release. Tested on my own SM-G973F. Install guide: [INSTALL.md](INSTALL.md).
+rc1, early test release. Tested on my own SM-G973F. Download: [Google Drive](https://drive.google.com/drive/folders/1uX2UwjBB3BbsFGbNA00CZ25UZvAVHNR2). Install guide: [INSTALL.md](INSTALL.md).
 
 | Feature | Status |
 | --- | --- |

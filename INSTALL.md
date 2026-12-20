@@ -1,5 +1,7 @@
 # Install (rc1)
 
+Download: [Google Drive](https://drive.google.com/drive/folders/1uX2UwjBB3BbsFGbNA00CZ25UZvAVHNR2)
+
 `Project-O2.5-rc1-beyond1lte-TWRP-zstd.zip`, 3777319761 B, sha256 `7013fcc4729ec8c759d149e0b129c8f9c8d7607c55f6bc02395fdcea6fe88147`
 
 ## Before you start
