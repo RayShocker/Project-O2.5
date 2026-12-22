@@ -1,4 +1,4 @@
-# Project-O2.5
+<img src="./banner/banner_project-o2.5.jpg" width="100%" />
 
 One UI 2.5 (Android 10) for the **Samsung Galaxy S10 (SM-G973F, `beyond1lte`, Exynos 9820)** running on the **Android 12 bootloader** (`G973FXXSGHWC1`, bootloader rev 16).
 
